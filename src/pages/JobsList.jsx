@@ -16,8 +16,8 @@ export default function JobsList() {
 
   const applyJob = async (jobId) => {
     try {
-      await axiosInstance.post("/applications/apply", { job_id: jobId });
-      alert("Applied successfully!");
+       const res =await axiosInstance.post("/applications/apply", { job_id: jobId });
+      alert(res.data.message);
     } catch (err) {
       console.error(err);
       alert("Application failed.");

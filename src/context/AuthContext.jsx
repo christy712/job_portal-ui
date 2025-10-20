@@ -27,6 +27,7 @@ export const AuthProvider = ({ children }) => {
 
   const logout = () => {
     localStorage.removeItem("token");
+   axiosInstance.post("/auth/logout");
     setUser(null);
   };
 
